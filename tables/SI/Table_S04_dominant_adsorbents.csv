@@ -1,0 +1,3 @@
+mof_id,scenario_count,scenario_fraction,working_capacity_mmol_g,co2_ch4_selectivity,packed_density_kg_m3,pld,lcd,asa,avf
+DB12-YEGHIC_clean,432,0.5,3.944217,276.49476,537.5270544,7.13593,3.78757,1834.03,0.0582
+DB1-Cu2O8-BTC_A-fum_A_No7,432,0.5,5.585803,205.24014,474.5955614399999,5.50529,5.16277,185.524,0.04056

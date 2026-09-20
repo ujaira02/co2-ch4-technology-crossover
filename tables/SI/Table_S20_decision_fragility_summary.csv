@@ -1,0 +1,8 @@
+decision_fragility_class,count
+nominal_ADS,426
+ADS_only_feasible,188
+nominal_MEM,130
+near_tie,68
+robust_ADS,24
+uncertainty_abstention,22
+robust_MEM,6

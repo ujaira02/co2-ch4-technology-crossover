@@ -1,0 +1,7 @@
+source,n_materials,median_pressure_points,fraction_single_langmuir_identifiable,fraction_dual_site_identifiable,langmuir_fit_success_fraction
+landfill_ch4.csv,279610,2.0,0.0,0.0,
+landfill_co2.csv,279610,2.0,0.0,0.0,
+methane_purification_ch4.csv,279610,2.0,0.0,0.0,
+methane_purification_co2.csv,279610,2.0,0.0,0.0,
+shortlist_CH4_fits,300,,,,0.0
+shortlist_CO2_fits,300,,,,0.0

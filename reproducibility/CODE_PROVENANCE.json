@@ -1,0 +1,9 @@
+{
+  "repository_release": "1.6.1",
+  "scientific_pipeline_version": "1.6.0",
+  "executed_pipeline_file": "executed_pipeline_v1.6.0.py",
+  "executed_pipeline_sha256": "50a22e83b9b26f8cbf801079f4e17f2071ec396848d0cd7ab268f33329f480d1",
+  "public_pipeline_file": "../project08_co2_ch4_adsorption_membrane_crossover.py",
+  "public_pipeline_sha256": "05c4ef8dbe08f4769460df7d821eb096ebc2e92da65506b999bca72ab0ce023e",
+  "relationship": "The executed file is the immutable code artifact named by run_configuration.json. The public file is a consolidated maintenance copy for reuse and was not substituted into the archived run record."
+}

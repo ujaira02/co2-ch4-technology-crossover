@@ -1,0 +1,8 @@
+feature,coefficient_scaled
+feed_co2_fraction,-7.234851732945333
+log_feed_flow,-0.4946780901229965
+methane_recovery_target,0.0942078628981013
+log_compression_ratio,0.1956155076650422
+log_source_pressure,0.5969108994968229
+log_feed_pressure,1.4052123818530369
+product_co2_max,1.6284357233551556

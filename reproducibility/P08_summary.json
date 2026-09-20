@@ -1,0 +1,89 @@
+{
+  "project": "P08 CO2/CH4 adsorption-membrane technology crossover",
+  "script_version": "1.6.0",
+  "scientific_model_id": "P08-screening-core-final",
+  "completed_utc": "2026-09-20T03:31:52.231079+00:00",
+  "profile": {
+    "save_mode": "balanced",
+    "ram_mode": "very_light",
+    "level": "deep",
+    "n_jobs": 2,
+    "random_seed": 20260908,
+    "max_ads_candidates": 300,
+    "max_mem_candidates": 220,
+    "uncertainty_scenarios": 120,
+    "uncertainty_draws": 320,
+    "rac_feature_cap": 70,
+    "cv_rows": 140000,
+    "membrane_ode_points": 140,
+    "validation_n": 40
+  },
+  "n_ads_candidates": 300,
+  "n_membrane_materials": 220,
+  "n_scenarios_all_domain": 864,
+  "feasibility_counts": {
+    "mutually_feasible": 676,
+    "ADS_only_feasible": 188,
+    "MEM_only_feasible": 0,
+    "neither_feasible": 0
+  },
+  "cost_winner_all_domain": {
+    "counts": {
+      "ADS": 684,
+      "MEM": 180
+    },
+    "fractions": {
+      "ADS": 0.7916666666666666,
+      "MEM": 0.20833333333333334
+    },
+    "denominator": 864,
+    "definition": "complete scenario domain; includes cases where only one technology is feasible"
+  },
+  "cost_winner_mutually_feasible": {
+    "counts": {
+      "ADS": 496,
+      "MEM": 180
+    },
+    "fractions": {
+      "ADS": 0.7337278106508875,
+      "MEM": 0.26627218934911245
+    },
+    "denominator": 676,
+    "definition": "technology preference only where both ADS and MEM have finite cost"
+  },
+  "median_cost_regret_fraction_mutually_feasible": 0.19431856915361537,
+  "operational_climate_disagreement_mutually_feasible": {
+    "fraction": 0.25443786982248523,
+    "denominator": 676,
+    "definition": "cost versus operational-climate winner among scenarios classified for both metrics"
+  },
+  "architecture_reversal": {
+    "strict_three_way": {
+      "flips": 114,
+      "denominator": 336,
+      "fraction": 0.3392857142857143,
+      "definition": "finite ADS, single-stage MEM and architecture-enabled MEM costs"
+    },
+    "full_atlas_including_feasibility_shifts": {
+      "flips": 140,
+      "denominator": 864,
+      "fraction": 0.16203703703703703
+    }
+  },
+  "reentrant_topology": {
+    "clean_pressurized_natural_gas_cases": 4,
+    "all_reentrant_slices": 8
+  },
+  "membrane_traceability": {
+    "winning_records_complete": true,
+    "article_reference_complete_fraction": 0.0
+  },
+  "uncertainty_decision_counts": {
+    "ADS": 58,
+    "MEM": 40,
+    "NO_RELIABLE_DECISION": 22
+  },
+  "source_data_directory": "figures/source_data",
+  "figure_qc_report": "figures/quality_control/FIGURE_QC_REPORT.csv",
+  "interpretation_guardrail": "The adsorption branch is a reduced-order process-screening model. Absolute crossover pressures are screening predictions rather than validated industrial PSA/VSA break-even limits."
+}

@@ -1,0 +1,40 @@
+name: Validate repository
+
+"on":
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  artifact-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Parse the analysis pipeline
+        run: python -m py_compile project08_co2_ch4_adsorption_membrane_crossover.py
+      - name: Verify publication artifacts
+        run: python scripts/verify_repository.py
+      - name: Run tests
+        run: python -m unittest tests.test_repository -v
+
+  scientific-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install scientific dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+      - name: Check the command-line interface
+        run: python project08_co2_ch4_adsorption_membrane_crossover.py --help
+      - name: Run numerical smoke tests
+        run: python -m unittest tests.test_numerical_smoke -v

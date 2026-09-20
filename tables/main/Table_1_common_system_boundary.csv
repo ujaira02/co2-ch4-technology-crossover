@@ -1,0 +1,14 @@
+quantity,unit,value_or_range,role
+Temperature,K,298.15,common
+Low-pressure biogas source pressure,bar,1.2,common feed boundary
+Pressurized natural-gas source pressure,bar,20.0,common feed boundary
+Process-pressure domain,bar,2.5–80,sampled domain
+Feed CO2 fraction,mole fraction,0.05–0.5,sampled domain
+Feed flow,kmol h-1,50–5000,sampled domain
+Product CO2 limit,mole fraction,0.02–0.04,common specification
+Methane recovery target,fraction,0.95–0.98,common specification
+Electricity price,USD kWh-1,0.08,economic basis
+Methane value,USD Nm-3,0.3,economic basis
+Operating hours,h y-1,8000.0,economic basis
+Membrane permeate pressure,bar,1.05,membrane model
+Adsorption cycle-time basis,s,300.0,screening proxy

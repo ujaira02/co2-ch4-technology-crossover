@@ -1,0 +1,4 @@
+objective_a,objective_b,n_compared,disagreement_fraction,comparison_basis
+cost,energy,676,0.3076923076923077,both_technologies_finite_for_both_objectives
+cost,methane_loss,676,0.31952662721893493,both_technologies_finite_for_both_objectives
+cost,footprint,676,0.46005917159763315,both_technologies_finite_for_both_objectives

@@ -1,0 +1,5 @@
+feed_archetype,product_co2_max,feed_co2_fraction,crossing_1_bar,crossing_2_bar,membrane_window_log_width,selection_sequence,pressure_domain_min_bar,pressure_domain_max_bar
+pressurized_natural_gas,0.02,0.13,43.86570058976519,53.734580897161145,0.20292405187306733,ADS→MEM→ADS,20.02,80.0
+pressurized_natural_gas,0.04,0.16,21.337664544179464,62.59512984374363,1.0762136774632798,ADS→MEM→ADS,20.02,80.0
+pressurized_natural_gas,0.04,0.17,23.16766399630281,49.04318058367554,0.7499436332752112,ADS→MEM→ADS,20.02,80.0
+pressurized_natural_gas,0.04,0.18,28.052090823519755,35.10955432095185,0.22441012795374524,ADS→MEM→ADS,20.02,80.0

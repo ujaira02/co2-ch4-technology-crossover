@@ -1,0 +1,3 @@
+feed_archetype,source_pressure_bar,process_pressures_bar,description
+low_pressure_biogas,1.2,"[2.5, 5.0, 10.0, 20.0, 40.0]",low-pressure biogas / digester feed requiring compression
+pressurized_natural_gas,20.0,"[20.0, 40.0, 60.0, 80.0]",native pressurized natural-gas-like feed

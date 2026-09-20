@@ -1,0 +1,9 @@
+name: co2-ch4-crossover
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - -r requirements.txt
+      - -r requirements-optional.txt

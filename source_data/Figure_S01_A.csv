@@ -1,0 +1,11 @@
+file,missing_pct
+CH4_permeability_data.csv,0.0
+CO2_permeability_data.csv,0.0
+co2_ch4_selectivity_data.csv,0.0
+clean_data.csv,0.002274933268624067
+geometric_properties.csv,0.002910406316534138
+landfill_co2.csv,0.545675461498064
+landfill_ch4.csv,0.5733644041795056
+methane_purification_co2.csv,0.5868711071766346
+methane_purification_ch4.csv,0.6001885524369936
+overall_process.csv,6.153846153846154

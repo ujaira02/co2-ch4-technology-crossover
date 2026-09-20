@@ -1,0 +1,11 @@
+driver,uncertainty_basis,half_range
+ADS working-capacity utilization,relative half-range,0.18
+ADS packing density,relative half-range,0.12
+ADS sorbent cost,relative half-range,0.3
+Membrane thickness,relative half-range,0.3
+Membrane permeance,relative half-range,0.22
+Membrane selectivity,relative half-range,0.2
+Membrane module cost,relative half-range,0.25
+Electricity price,relative half-range,0.35
+Methane value,relative half-range,0.4
+Compressor efficiency,absolute half-range,0.08

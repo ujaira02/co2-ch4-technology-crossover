@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying paper and this software release."
+type: software
+title: "CO2/CH4 adsorption–membrane technology crossover"
+version: 1.6.1
+date-released: 2026-09-20
+authors:
+  - family-names: Asgari
+    given-names: Mehrdad
+keywords:
+  - adsorption
+  - membranes
+  - carbon dioxide
+  - methane
+  - process screening
+  - technology crossover
+license: MIT
+abstract: >-
+  Research software and publication artifacts for a process-aware comparison
+  of adsorption and polymer-membrane routes for CO2/CH4 separation.

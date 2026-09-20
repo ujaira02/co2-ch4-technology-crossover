@@ -1,0 +1,28 @@
+name: Reproducibility question
+description: Ask about an input, assumption, method, figure, table or archived result.
+title: "[Reproducibility]: "
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Input data or provenance
+        - Scientific method or assumption
+        - Figure or source data
+        - Table or reported result
+        - Environment or dependency
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: Identify the relevant file, figure, table or command where possible.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What have you checked?
+      description: Note any hashes, logs, validation output or documentation already reviewed.

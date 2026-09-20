@@ -1,0 +1,8 @@
+claim,internal_evidence,recommended_wording,limitation
+Composition strongly shifts technology preference,Paired scenario atlas,supported within sampled domain,Do not generalize beyond the sampled pressure/composition/specification space
+Clean pressurized-natural-gas ADS→MEM→ADS topology is predicted,4 clean re-entrant slices,use 'framework predicts' or 'screening topology',"Absolute crossover pressures are reduced-order predictions, not validated plant limits"
+Material and architecture adaptation drive re-entrance,Mechanism-ablation calculations,strong internal mechanistic evidence,Model-dependent; no external high-fidelity validation is claimed
+Membrane architecture can change cross-technology selection,114/336 strict three-way cost comparisons; 140 changes across the full atlas including feasibility shifts,report the strict paired fraction in the main text,"Reduced-order membrane network, not vendor module design"
+Engineering objective changes preferred technology,Mutually feasible objective-disagreement analysis,supported,Objective definitions and economic assumptions are model inputs
+Operational-climate optimum can differ from minimum cost,Cost/climate paired screening,supported as operational screening,Not a cradle-to-grave LCA
+Exact industrial PSA/VSA crossover pressure,No high-fidelity cyclic validation,do not claim,Adsorption branch is a reduced-order equilibrium/process screening proxy

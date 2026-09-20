@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.pdf binary
+*.png binary
+*.svg binary
+*.zip binary
+reproducibility/executed_pipeline_v1.6.0.py text eol=lf -diff

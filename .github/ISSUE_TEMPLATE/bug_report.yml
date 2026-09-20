@@ -1,0 +1,25 @@
+name: Software problem
+description: Report a reproducible problem in the analysis code or repository tools.
+title: "[Software]: "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Include the command you ran and the full error message.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Give the operating system, Python version and dependency installation method.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: List the shortest steps that reproduce the problem without sharing restricted data.
+    validations:
+      required: true

@@ -1,0 +1,112 @@
+[
+  {
+    "internal_source_table": "FINAL_adsorption_candidates",
+    "public_provenance_files": "Figure_2_A.csv;Figure_2_C.csv;Figure_S02_A.csv",
+    "mapping_note": "Panel-level public data derived from this internal analysis table."
+  },
+  {
+    "internal_source_table": "FINAL_membrane_candidates",
+    "public_provenance_files": "Figure_2_B.csv",
+    "mapping_note": "Panel-level public data derived from this internal analysis table."
+  },
+  {
+    "internal_source_table": "FINAL_technology_crossover_atlas",
+    "public_provenance_files": "Figure_2_C.csv;Figure_2_D.csv;Figure_3_A.csv;Figure_3_B.csv;Figure_4_B.csv;Figure_S04_A.csv;Figure_S06_A.csv;Figure_S10_A.csv",
+    "mapping_note": "Panel-level public data derived from this internal analysis table."
+  },
+  {
+    "internal_source_table": "Table_1_common_system_boundary",
+    "public_provenance_files": "Figure_1_A.csv;Figure_1_B.csv",
+    "mapping_note": "Panel-level public data derived from this internal analysis table."
+  },
+  {
+    "internal_source_table": "Table_2_headline_technology_selection",
+    "public_provenance_files": "Figure_2_D.csv",
+    "mapping_note": "Panel-level public data derived from this internal analysis table."
+  },
+  {
+    "internal_source_table": "Table_3_clean_reentrant_windows",
+    "public_provenance_files": "Figure_3_C.csv",
+    "mapping_note": "Panel-level public data derived from this internal analysis table."
+  },
+  {
+    "internal_source_table": "Table_S01_input_data_summary",
+    "public_provenance_files": "Figure_S01_A.csv",
+    "mapping_note": "Panel-level public data derived from this internal analysis table."
+  },
+  {
+    "internal_source_table": "Table_S04_dominant_adsorbents",
+    "public_provenance_files": "Figure_2_A.csv;Figure_S02_A.csv",
+    "mapping_note": "Panel-level public data derived from this internal analysis table."
+  },
+  {
+    "internal_source_table": "Table_S05_dominant_membranes",
+    "public_provenance_files": "Figure_2_B.csv;Figure_S03_A.csv",
+    "mapping_note": "Panel-level public data derived from this internal analysis table."
+  },
+  {
+    "internal_source_table": "Table_S06_membrane_numerical_QC",
+    "public_provenance_files": "Figure_S05_A.csv",
+    "mapping_note": "Panel-level public data derived from this internal analysis table."
+  },
+  {
+    "internal_source_table": "Table_S07_objective_disagreement",
+    "public_provenance_files": "Figure_4_A.csv",
+    "mapping_note": "Panel-level public data derived from this internal analysis table."
+  },
+  {
+    "internal_source_table": "Table_S08_uncertainty_summary",
+    "public_provenance_files": "Figure_S11_A.csv;Figure_S12_A.csv;Figure_S14_A.csv",
+    "mapping_note": "Panel-level public data derived from this internal analysis table."
+  },
+  {
+    "internal_source_table": "Table_S09_uncertainty_drivers",
+    "public_provenance_files": "Figure_S13_A.csv",
+    "mapping_note": "Panel-level public data derived from this internal analysis table."
+  },
+  {
+    "internal_source_table": "Table_S10_process_robustness",
+    "public_provenance_files": "Figure_S08_A.csv;Figure_S15_A.csv",
+    "mapping_note": "Panel-level public data derived from this internal analysis table."
+  },
+  {
+    "internal_source_table": "Table_S12_mechanism_ablations",
+    "public_provenance_files": "Figure_3_D.csv",
+    "mapping_note": "Panel-level public data derived from this internal analysis table."
+  },
+  {
+    "internal_source_table": "Table_S13_membrane_architecture_tradeoff",
+    "public_provenance_files": "Figure_S07_A.csv",
+    "mapping_note": "Panel-level public data derived from this internal analysis table."
+  },
+  {
+    "internal_source_table": "Table_S13_portfolio_convergence",
+    "public_provenance_files": "Figure_S16_A.csv",
+    "mapping_note": "Panel-level public data derived from this internal analysis table."
+  },
+  {
+    "internal_source_table": "Table_S14_carbon_policy_sensitivity",
+    "public_provenance_files": "Figure_4_B.csv;Figure_S17_A.csv",
+    "mapping_note": "Panel-level public data derived from this internal analysis table."
+  },
+  {
+    "internal_source_table": "Table_S16_representative_cost_components",
+    "public_provenance_files": "Figure_4_D.csv",
+    "mapping_note": "Panel-level public data derived from this internal analysis table."
+  },
+  {
+    "internal_source_table": "Table_S18_boundary_model_metrics",
+    "public_provenance_files": "Figure_S09_A.csv",
+    "mapping_note": "Panel-level public data derived from this internal analysis table."
+  },
+  {
+    "internal_source_table": "Table_S20_scenario_grid",
+    "public_provenance_files": "Figure_1_B.csv;Figure_1_C.csv",
+    "mapping_note": "Panel-level public data derived from this internal analysis table."
+  },
+  {
+    "internal_source_table": "Table_S30_architecture_induced_technology_shifts",
+    "public_provenance_files": "Figure_4_C.csv;Figure_S08_A.csv",
+    "mapping_note": "Panel-level public data derived from this internal analysis table."
+  }
+]

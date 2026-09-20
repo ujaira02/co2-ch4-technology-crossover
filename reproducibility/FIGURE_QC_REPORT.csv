@@ -1,0 +1,33 @@
+figure,panel,rows,passed,minimum_rows,missing_columns,nonfinite_required,flat_required,scientific_unique_failures,description
+Figure_1,A,2,True,1,,,,,Complete alternative ADS and membrane branches under one system boundary
+Figure_1,B,2,True,1,,,,,Source-pressure and process-pressure feed archetypes
+Figure_1,C,864,True,1,,,,,Matched scenario domain
+Figure_2,A,300,True,1,,,,,Adsorbent landscape with process-winner frequency
+Figure_2,B,220,True,1,,,,,Membrane material landscape with process-winner frequency
+Figure_2,C,6,True,1,,,,,Discrete sampled-composition adsorbent switch
+Figure_2,D,676,True,1,,,,,Paired ADS/MEM minimum cost with ±5% tie band
+Figure_3,A,54,True,1,,,,,Technology phase map at product CO2=0.02
+Figure_3,B,54,True,1,,,,,Technology phase map at product CO2=0.04
+Figure_3,C,4,True,1,,,,,Four clean ADS→MEM→ADS natural-gas windows
+Figure_3,D,5,True,1,,,,,Re-entrant persistence under mechanism ablations
+Figure_4,A,3,True,1,,,,,Technology-winner disagreement relative to minimum cost on the mutually comparable domain
+Figure_4,B,676,True,1,,,,,Economic versus operational-climate technology advantage
+Figure_4,C,336,True,1,,,,,Architecture leverage and technology-reversal wedge
+Figure_4,D,8,True,1,,,,,Signed MEM-minus-ADS cost-component waterfalls
+Figure_S01,A,10,True,1,,,,,Missingness of core analysis inputs
+Figure_S02,A,300,True,1,,,,,Adsorption shortlist landscape
+Figure_S03,A,6,True,1,,,,,Cumulative membrane winner concentration
+Figure_S04,A,6,True,1,,,,,Membrane win fraction among mutually feasible scenarios
+Figure_S05,A,3,True,1,,,,,Membrane numerical closure metrics
+Figure_S06,A,54,True,1,,,,,Membrane feasibility map
+Figure_S07,A,362,True,1,,,,,Membrane architecture recovery-area tradeoff
+Figure_S08,A,6,True,1,,,,,Architecture-induced reversals by composition on the strict direct-comparison subset
+Figure_S09,A,7,True,1,,,,,Interpretable boundary-model coefficients
+Figure_S10,A,676,True,1,,,,,Observed cross-technology cost-ratio structure
+Figure_S11,A,120,True,1,,,,,Probabilistic technology confidence
+Figure_S12,A,120,True,1,,,,,Cost-ratio uncertainty interval width
+Figure_S13,A,10,True,1,,,,,Physical uncertainty drivers
+Figure_S14,A,120,True,1,,,,,Spatial uncertainty portfolio
+Figure_S15,A,4,True,1,,,,,Technology preference versus throughput using mutually feasible scenarios
+Figure_S16,A,47,True,1,,,,,Expanded-material portfolio crossover shifts
+Figure_S17,A,48,True,1,,,,,Operational climate and carbon-price sensitivity

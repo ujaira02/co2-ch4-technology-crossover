@@ -1,0 +1,3 @@
+model,accuracy,balanced_accuracy,n_train,n_test
+shallow_tree,0.9583333333333334,0.949122807017544,648,216
+logistic_boundary,0.9444444444444444,0.9321637426900584,648,216

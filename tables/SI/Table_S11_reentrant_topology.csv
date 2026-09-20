@@ -1,0 +1,9 @@
+feed_archetype,product_co2_max,feed_co2_fraction,n_crossings,reentrant,selection_sequence,crossing_pressures_bar,pressure_domain_min_bar,pressure_domain_max_bar
+low_pressure_biogas,0.02,0.04,3,True,ADS→INFEASIBLE→ADS→MEM→ADS→MEM,9.9159;12.576;14.922,2.5,40.0
+low_pressure_biogas,0.04,0.05,2,True,MEM→ADS→INFEASIBLE→ADS→MEM,2.9565;5.1331,2.5,40.0
+low_pressure_biogas,0.04,0.07,3,True,ADS→INFEASIBLE→ADS→MEM→ADS→MEM,6.2004;7.2732;8.3596,2.5,40.0
+low_pressure_biogas,0.04,0.19,2,True,INFEASIBLE→ADS→MEM→ADS,25.933;37.681,2.5,40.0
+pressurized_natural_gas,0.02,0.13,2,True,ADS→MEM→ADS,43.866;53.735,20.02,80.0
+pressurized_natural_gas,0.04,0.16,2,True,ADS→MEM→ADS,21.338;62.595,20.02,80.0
+pressurized_natural_gas,0.04,0.17,2,True,ADS→MEM→ADS,23.168;49.043,20.02,80.0
+pressurized_natural_gas,0.04,0.18,2,True,ADS→MEM→ADS,28.052;35.11,20.02,80.0
