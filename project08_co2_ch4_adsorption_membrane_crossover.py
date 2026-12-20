@@ -362,6 +362,23 @@ class TechAssumptions:
     boundary_refine_max_ads_materials: int = 4
     boundary_refine_max_mem_materials: int = 6
 
+    # Revision sensitivity controls (SPT major revision). The defaults reproduce v1.6.0.
+    # Absolute methane-recovery debit applied to the adsorption equilibrium proxy (diagnostic
+    # stand-in for void-gas blowdown loss; it lowers product, raises methane loss and can make
+    # a candidate infeasible).
+    ads_recovery_penalty_abs: float = 0.0
+    # Two-stage recycle portfolio: 0 keeps the level default (3/6/10); a positive value sets the
+    # number of polymers per duty. Pool "single_stage_feasible" ranks only polymers that meet the
+    # product limit in one stage (v1.6.0); "all" passes every shortlisted polymer to the recycle
+    # calculation, including those that fail in one stage.
+    membrane_two_stage_cap: int = 0
+    membrane_two_stage_pool: str = "single_stage_feasible"
+    # Sub-atmospheric permeate: the waste permeate is pumped from the permeate pressure to this
+    # discharge pressure with the efficiency below; the pump is costed with the compressor
+    # correlation. No charge when the permeate pressure is at or above the discharge pressure.
+    membrane_vacuum_discharge_bar: float = 1.05
+    membrane_vacuum_pump_efficiency: float = 0.60
+
 
 @dataclass
 class Paths:
@@ -1866,15 +1883,16 @@ def membrane_base_cache(mem: pd.DataFrame, scenarios: pd.DataFrame, profile: Run
 
     # Select a compact, duty-specific cascade portfolio. The cap
     # grows with analysis depth but remains far below the full material count.
-    k_two={"standard":3,"deep":6,"exhaustive":10}[profile.level]
+    k_two=int(a.membrane_two_stage_cap) if int(a.membrane_two_stage_cap)>0 else {"standard":3,"deep":6,"exhaustive":10}[profile.level]
+    pool_all=str(a.membrane_two_stage_pool).lower()=="all"
     keycols=["feed_pressure_bar","feed_co2_fraction","product_co2_max"]
     poly_map={p["polymer_id"]:p for p in polys}
     two_tasks=[]; selected_ids=set()
     for key,g in singles.groupby(keycols,dropna=False):
-        z=g[g.get("feasible_module",False)==True].copy()  # noqa: E712
+        z=g.copy() if pool_all else g[g.get("feasible_module",False)==True].copy()  # noqa: E712
         if z.empty: continue
-        z["rank_rec"]=z["ch4_recovery"].rank(pct=True,ascending=True)
-        z["rank_area"]=z["area_m2_per_mol_s_feed"].rank(pct=True,ascending=False)
+        z["rank_rec"]=pd.to_numeric(z["ch4_recovery"],errors="coerce").rank(pct=True,ascending=True).fillna(0.0)
+        z["rank_area"]=pd.to_numeric(z["area_m2_per_mol_s_feed"],errors="coerce").rank(pct=True,ascending=False).fillna(0.0)
         z["cascade_priority"]=0.65*z["rank_rec"]+0.35*z["rank_area"]
         chosen=z.nlargest(min(k_two,len(z)),"cascade_priority")["polymer_id"].tolist()
         duty={"feed_pressure_bar":float(key[0]),"feed_co2_fraction":float(key[1]),"product_co2_max":float(key[2])}
@@ -2476,7 +2494,7 @@ def adsorption_performance(cands: pd.DataFrame, scenario: Mapping[str, float], a
     src=float(scenario.get("source_pressure_bar", a.biogas_source_pressure_bar))
     spec=float(scenario["product_co2_max"]); rec_target=float(scenario["methane_recovery_target"])
     x=cands.copy(); feed_mol_s=F_kmol_h*1000/3600.0; feed_nm3_h=F_kmol_h*NM3_PER_KMOL
-    x["ch4_recovery"]=adsorption_equilibrium_recovery(x["co2_ch4_selectivity"].to_numpy(),y,spec)
+    x["ch4_recovery"]=np.clip(adsorption_equilibrium_recovery(x["co2_ch4_selectivity"].to_numpy(),y,spec)-float(a.ads_recovery_penalty_abs),0.0,1.0)
     x["ch4_loss_fraction_feed"]=(1-y)*(1-x["ch4_recovery"])
     ch4_prod_mol_s=feed_mol_s*(1-y)*x["ch4_recovery"]
     total_ret_mol_s=ch4_prod_mol_s/max(1-spec,EPS); co2_ret_mol_s=total_ret_mol_s*spec
@@ -2536,12 +2554,21 @@ def membrane_performance(mem: pd.DataFrame, module_cache: pd.DataFrame, scenario
     common_kwh_h=common_feed_compression_kwh(feed_mol_s,P,a,src)
     extra=pd.to_numeric(x.get("additional_compression_kwh_per_s_per_mol_s_fresh",0.0),errors="coerce").fillna(0.0)
     x["energy_kwh_h"]=common_kwh_h+extra*feed_mol_s*3600.0
+    spec_m=float(scenario["product_co2_max"])
+    vac_kwh_h=pd.Series(0.0,index=x.index)
+    if a.membrane_permeate_pressure_bar < a.membrane_vacuum_discharge_bar*0.999999:
+        w_vac=compression_work_from_assumptions_kwh_per_mol(a.membrane_permeate_pressure_bar,a.membrane_vacuum_discharge_bar,a)*max(a.compressor_efficiency,0.05)/max(a.membrane_vacuum_pump_efficiency,0.05)
+        waste_mol_s=np.maximum(feed_mol_s-feed_mol_s*(1-y)*x["ch4_recovery"]/max(1-spec_m,EPS),0.0)
+        vac_kwh_h=waste_mol_s*w_vac*3600.0
+    x["vacuum_pump_kwh_h"]=vac_kwh_h
+    x["energy_kwh_h"]=x["energy_kwh_h"]+vac_kwh_h
     x["specific_energy_kwh_Nm3_feed"]=x["energy_kwh_h"]/max(feed_nm3_h,EPS)
     x["plot_area_m2"]=x["membrane_area_m2"]/a.membrane_area_per_plot_m2+a.membrane_aux_plot_m2_per_1000kmolh*F_kmol_h/1000
     module_capex=scaled_membrane_installed_capex(x["membrane_area_m2"],a)
     skid_capex=a.membrane_fixed_skid_usd_at_1000kmolh*max(F_kmol_h/1000.0,1e-6)**a.membrane_skid_scale_exponent
     common_comp_capex=compressor_capex_usd(common_kwh_h,a)
-    capex=module_capex+skid_capex+common_comp_capex
+    vac_capex=np.array([compressor_capex_usd(float(v),a) for v in vac_kwh_h]) if bool((vac_kwh_h>0).any()) else 0.0
+    capex=module_capex+skid_capex+common_comp_capex+vac_capex
     annual_energy=x["energy_kwh_h"]*a.operating_hours_per_year*a.electricity_price_usd_kwh
     annual_loss=x["methane_loss_Nm3_h"]*a.operating_hours_per_year*a.methane_value_usd_Nm3
     annual_repl=module_capex/max(a.membrane_replacement_year,EPS)
@@ -3776,7 +3803,7 @@ def _direct_membrane_cache_refined(mem_subset: pd.DataFrame, scenario: Mapping[s
         r1.update({"polymer_id": poly["polymer_id"], "feed_pressure_bar": float(scenario["feed_pressure_bar"]),
                    "feed_co2_fraction": float(scenario["feed_co2_fraction"]), "product_co2_max": float(scenario["product_co2_max"])})
         rows.append(r1)
-        if allow_two_stage and profile.level in {"standard", "deep", "exhaustive"} and r1.get("feasible_module", False):
+        if allow_two_stage and profile.level in {"standard", "deep", "exhaustive"} and (r1.get("feasible_module", False) or str(a.membrane_two_stage_pool).lower() == "all"):
             r2 = simulate_two_stage_recycle(poly, float(scenario["feed_co2_fraction"]), float(scenario["feed_pressure_bar"]),
                                             float(scenario["product_co2_max"]), a, n_steps=nsteps)
             r2.update({"polymer_id": poly["polymer_id"], "feed_pressure_bar": float(scenario["feed_pressure_bar"]),
@@ -5916,7 +5943,27 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--electricity-price",type=float,default=None)
     p.add_argument("--biogas-source-pressure",type=float,default=None)
     p.add_argument("--natural-gas-source-pressure",type=float,default=None)
+    p.add_argument("--set",dest="assumption_overrides",action="append",default=[],metavar="FIELD=VALUE",
+                   help="Override any TechAssumptions field, e.g. --set plasticization_onset_co2_bar=5. Repeatable.")
     return p.parse_args()
+
+
+def apply_assumption_overrides(a: TechAssumptions, items: Sequence[str]) -> TechAssumptions:
+    """Apply FIELD=VALUE overrides to TechAssumptions with the field's own type."""
+    fields={f.name:f for f in dataclasses.fields(TechAssumptions)}
+    for item in items or []:
+        if "=" not in item:
+            raise SystemExit(f"--set expects FIELD=VALUE, got {item!r}")
+        k,v=item.split("=",1); k=k.strip(); v=v.strip()
+        if k not in fields:
+            raise SystemExit(f"--set: unknown assumption {k!r}")
+        cur=getattr(a,k)
+        if isinstance(cur,bool): val=v.lower() in {"1","true","yes"}
+        elif isinstance(cur,int): val=int(float(v))
+        elif isinstance(cur,float): val=float(v)
+        else: val=v
+        setattr(a,k,val)
+    return a
 
 
 def main() -> int:
@@ -5941,6 +5988,7 @@ def main() -> int:
     if args.electricity_price is not None: a.electricity_price_usd_kwh=float(args.electricity_price)
     if args.biogas_source_pressure is not None: a.biogas_source_pressure_bar=float(args.biogas_source_pressure)
     if args.natural_gas_source_pressure is not None: a.natural_gas_source_pressure_bar=float(args.natural_gas_source_pressure)
+    a=apply_assumption_overrides(a,args.assumption_overrides)
     try:
         if args.figures_only:
             run_figures_only(paths,profile,a); build_publication_bundle(paths); build_github_release(paths)
