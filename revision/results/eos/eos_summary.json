@@ -1,0 +1,60 @@
+{
+  "kij": 0.09,
+  "coolprop_reference": true,
+  "feed_product_states": 56,
+  "feed_product_unstable": 0,
+  "feed_Z_min": 0.7217095148502926,
+  "feed_Z_max": 0.9943726808685743,
+  "phi_co2_min": 0.6419337430566061,
+  "phi_ch4_min": 0.8488528438941811,
+  "Z_rel_diff_vs_coolprop_max_abs": 0.029760877731558163,
+  "map_unstable_points": {
+    "0.09": 2,
+    "0.0": 1,
+    "0.12": 2
+  },
+  "map_unstable_min_y_co2": 0.93,
+  "map_unstable_min_P_bar": 70.0,
+  "compression_work_rel_diff_range": [
+    -0.06333022703669068,
+    -0.003146704122114583
+  ],
+  "coolprop_two_phase_envelope_298K": [
+    {
+      "y_co2": 0.9,
+      "bubble_bar": null,
+      "dew_bar": null
+    },
+    {
+      "y_co2": 0.92,
+      "bubble_bar": 79.7,
+      "dew_bar": null
+    },
+    {
+      "y_co2": 0.93,
+      "bubble_bar": 78.88,
+      "dew_bar": null
+    },
+    {
+      "y_co2": 0.95,
+      "bubble_bar": 75.67,
+      "dew_bar": 71.04
+    },
+    {
+      "y_co2": 0.97,
+      "bubble_bar": 71.57,
+      "dew_bar": 68.09
+    },
+    {
+      "y_co2": 0.99,
+      "bubble_bar": 66.87,
+      "dew_bar": 65.52
+    },
+    {
+      "y_co2": 0.999,
+      "bubble_bar": 64.6,
+      "dew_bar": 64.46
+    }
+  ],
+  "max_stage2_feed_pressure_bar": 48.0
+}
